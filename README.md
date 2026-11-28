@@ -44,12 +44,21 @@ Nine surfaces (Black, OLED, Graphite, Glass, Acrylic on Windows 11, and the soft
 
 Optional: Moku can hide the Windows taskbar and draw its own. Four styles:
 
-| Style | |
-|---|---|
-| **Grouped**: apps on the left, tray, quick settings and clock on the right, with the song and timer in between. | ![The Grouped taskbar](docs/screenshots/taskbar_grouped.png) |
-| **Dock at the edge**: just the apps; the tray, quick settings and clock open from "•••". | ![The Dock at the bottom edge](docs/screenshots/taskbar_dock.png) |
-| **Minimal bar**: the apps and a clock. | ![The Minimal bar](docs/screenshots/taskbar_minimal.png) |
-| **Floating Dock**: a translucent Dock that floats above the bottom edge. | ![The Floating Dock over a bright wallpaper](docs/screenshots/taskbar_floating.png) |
+**Grouped**: apps on the left; tray, quick settings and clock on the right, with the song and timer in between.
+
+![The Grouped taskbar](docs/screenshots/taskbar_grouped.png)
+
+**Dock at the edge**: just the apps; the tray, quick settings and clock open from "•••".
+
+<img src="docs/screenshots/taskbar_dock.png" width="560" alt="The Dock at the bottom edge">
+
+**Minimal bar**: the apps and a clock.
+
+<img src="docs/screenshots/taskbar_minimal.png" width="570" alt="The Minimal bar">
+
+**Floating Dock**: a translucent Dock that floats above the bottom edge.
+
+<img src="docs/screenshots/taskbar_floating.png" width="590" alt="The Floating Dock over a bright wallpaper">
 
 Drag icons to reorder them, pin and unpin apps; hidden tray icons live in a flyout. The tray, quick settings and clock can sit on the bar or in a small capsule at the top right.
 
