@@ -1,0 +1,67 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Aa]rm/
+[Aa]rm64/
+bld/
+out/
+dist/
+[Ll]og/
+[Ll]ogs/
+TestResults/
+*.exe
+*.dll
+*.pdb
+*.nupkg
+*.cache
+
+# IDE and user files
+.vs/
+.idea/
+*.sln.iml
+*.user
+*.rsuser
+*.suo
+*.userosscache
+*.sln.docstates
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+# Secrets and local configuration: never commit these
+.env
+.env.*
+*.pfx
+*.p12
+*.key
+*.pem
+secrets/
+*.secret.json
+
+# Downloaded speech models and voices (fetched at runtime, not part of the source)
+*.onnx
+*.pth
+*.index
+*.ckpt
+*.safetensors
+*.bin
+models/
+voices/
+
+# Recordings and media renders
+*.mp4
+*.mov
+*.webm
+
+# Windows metadata
+Thumbs.db
+Desktop.ini

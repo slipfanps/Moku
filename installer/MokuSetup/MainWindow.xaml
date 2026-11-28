@@ -1,0 +1,85 @@
+<Window x:Class="MokuSetup.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:ClassModifier="internal"
+        Title="Установка Моку"
+        Width="820" Height="580"
+        ResizeMode="CanMinimize"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource ContentBrush}"
+        FontFamily="{StaticResource Inter}"
+        Foreground="{StaticResource BodyBrush}"
+        FontSize="13"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        Icon="pack://application:,,,/app.ico">
+    <!--
+      No title bar: the sidebar and the content run to the top edge. On Windows 11 the DWM frame is extended
+      over the whole window and its own caption buttons show in the one corner the content leaves see-through
+      (CaptionCorner below), which DWM fills with DWMWA_CAPTION_COLOR = the content grey; set up in
+      MainWindow.OnSourceInitialized, as Moku's Settings window does. Windows 10 gets drawn buttons there instead.
+    -->
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="40" GlassFrameThickness="-1" ResizeBorderThickness="0" UseAeroCaptionButtons="True" CornerRadius="0" />
+    </WindowChrome.WindowChrome>
+    <Grid x:Name="Root">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="230" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Sidebar: logo, the steps, the language switch -->
+        <Border x:Name="Sidebar" Background="{StaticResource SidebarBrush}">
+            <DockPanel Margin="22,50,18,18">
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,30">
+                    <ContentControl x:Name="LogoHost" Width="40" Height="40" />
+                    <StackPanel Margin="12,1,0,0" VerticalAlignment="Center">
+                        <TextBlock x:Name="SidebarName" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" />
+                        <TextBlock x:Name="SidebarSubtitle" FontSize="12" Foreground="{StaticResource SecondaryBrush}" Margin="0,1,0,0" />
+                    </StackPanel>
+                </StackPanel>
+                <Button x:Name="LanguageButton" DockPanel.Dock="Bottom" Style="{StaticResource LinkButton}" HorizontalAlignment="Left" Click="OnLanguage" />
+                <StackPanel x:Name="StepList" />
+            </DockPanel>
+        </Border>
+
+        <!-- Content: opaque grey everywhere except the caption-button corner (138 x 29) -->
+        <Grid x:Name="ContentBackground" Grid.Column="1">
+            <Border Background="{StaticResource ContentBrush}" Margin="0,29,0,0" />
+            <Border x:Name="CaptionBand" Background="{StaticResource ContentBrush}" Height="29" VerticalAlignment="Top" Margin="0,0,138,0" />
+            <StackPanel x:Name="DrawnCaptionButtons" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Visibility="Collapsed" WindowChrome.IsHitTestVisibleInChrome="True">
+                <Button Style="{StaticResource CaptionButton}" Content="&#xE921;" Click="OnMinimize" />
+                <Button Style="{StaticResource CaptionCloseButton}" Content="&#xE8BB;" Click="OnCloseButton" />
+            </StackPanel>
+        </Grid>
+        <Border Grid.Column="1" BorderBrush="#33000000" BorderThickness="1,0,0,0">
+            <Grid Margin="34,0,32,22">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="40" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <TextBlock x:Name="WindowTitle" Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="12" FontWeight="Medium" Foreground="{StaticResource SecondaryBrush}" Margin="0,4,0,0" />
+                <ContentControl x:Name="PageHost" Grid.Row="1" Margin="0,12,0,0" Focusable="False" />
+                <Grid Grid.Row="2" Margin="0,16,0,0">
+                    <TextBlock x:Name="FooterText" VerticalAlignment="Center" FontSize="12" Foreground="{StaticResource TertiaryBrush}" TextTrimming="CharacterEllipsis" Margin="0,0,12,0" />
+                    <StackPanel x:Name="ButtonBar" Orientation="Horizontal" HorizontalAlignment="Right" />
+                </Grid>
+            </Grid>
+        </Border>
+
+        <!-- Sheet: confirmations and errors, over everything -->
+        <Grid x:Name="SheetLayer" Grid.ColumnSpan="2" Background="#99000000" Visibility="Collapsed">
+            <Border x:Name="SheetCard" Width="380" HorizontalAlignment="Center" VerticalAlignment="Center" Background="#2C2C2E" BorderBrush="#26FFFFFF" BorderThickness="1" CornerRadius="12" Padding="22,20,22,18">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="30" ShadowDepth="8" Opacity="0.5" Color="Black" />
+                </Border.Effect>
+                <StackPanel>
+                    <TextBlock x:Name="SheetTitle" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" TextWrapping="Wrap" Margin="0,0,0,8" />
+                    <TextBlock x:Name="SheetText" TextWrapping="Wrap" LineHeight="19" Foreground="{StaticResource BodyBrush}" />
+                    <StackPanel x:Name="SheetButtons" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0" />
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

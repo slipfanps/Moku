@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>Moku.Core</AssemblyName>
+    <RootNamespace>Moku.Core</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Moku.Core.Fonts.geist-latin.woff2" LogicalName="Moku.Core.Fonts.geist-latin.woff2" />
+    <EmbeddedResource Include="Moku.Core.Fonts.geist-mono-latin.woff2" LogicalName="Moku.Core.Fonts.geist-mono-latin.woff2" />
+    <EmbeddedResource Include="Moku.Core.Deck.app.js" LogicalName="Moku.Core.Deck.app.js" />
+    <EmbeddedResource Include="Moku.Core.Deck.haptics.js" LogicalName="Moku.Core.Deck.haptics.js" />
+    <EmbeddedResource Include="Moku.Core.Deck.pad.js" LogicalName="Moku.Core.Deck.pad.js" />
+    <EmbeddedResource Include="Moku.Core.Deck.pages.js" LogicalName="Moku.Core.Deck.pages.js" />
+    <EmbeddedResource Include="Moku.Core.Deck.splash.js" LogicalName="Moku.Core.Deck.splash.js" />
+    <EmbeddedResource Include="Moku.Core.Deck.icon.png" LogicalName="Moku.Core.Deck.icon.png" />
+    <EmbeddedResource Include="Moku.Core.Deck.index.html" LogicalName="Moku.Core.Deck.index.html" />
+    <EmbeddedResource Include="Moku.Core.Deck.style.css" LogicalName="Moku.Core.Deck.style.css" />
+  </ItemGroup>
+</Project>

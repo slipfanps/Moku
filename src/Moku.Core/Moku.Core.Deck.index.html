@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#000000">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="PC Deck">
+  <link rel="apple-touch-icon" href="/icon.png">
+  <title>PC Deck by Moku</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="backdrop" id="backdrop" aria-hidden="true"></div>
+
+  <main class="deck" id="deck" hidden>
+    <section class="page now" id="page-now" aria-label="Now playing">
+      <div class="art-wrap">
+        <img class="art" id="art" alt="" hidden>
+        <div class="art-empty" id="art-empty" aria-hidden="true"></div>
+      </div>
+      <h1 class="title" id="title">Nothing playing</h1>
+      <p class="artist" id="artist">Start some music on your PC</p>
+      <label class="slider seek" id="seek-wrap">
+        <span class="sr">Position</span>
+        <input type="range" id="seek" min="0" max="1000" value="0">
+        <span class="times"><span id="time-now">0:00</span><span id="time-end">0:00</span></span>
+      </label>
+      <div class="transport" id="transport"></div>
+      <label class="slider volume">
+        <span class="sr">Volume</span>
+        <button class="vol-icon" id="vol-mute" type="button" aria-label="Mute"></button>
+        <input type="range" id="volume" min="0" max="100" value="0">
+        <span class="vol-value" id="vol-value">0</span>
+      </label>
+      <div class="meters" data-meters="small"></div>
+    </section>
+
+    <section class="page pad-page" id="page-pad" aria-label="Trackpad" hidden>
+      <form class="type-row" id="type-form" autocomplete="off" hidden>
+        <input id="type-input" type="text" maxlength="500" placeholder="Type to your PC" aria-label="Text to type on the PC" autocapitalize="off" autocorrect="off" spellcheck="false">
+        <button class="send" type="submit">Send</button>
+      </form>
+      <div class="pad" id="pad">
+        <div class="pad-glow" id="pad-glow"></div>
+        <p class="pad-hint">Tap to click. Tap, then slide to drag.<br>Two fingers to scroll or right-click.</p>
+      </div>
+      <div class="pad-buttons">
+        <button class="pad-button" id="pad-left" type="button">Left</button>
+        <button class="pad-button" id="pad-right" type="button">Right</button>
+        <button class="pad-button icon" id="type-toggle" type="button" aria-label="Type on the PC" aria-expanded="false" aria-controls="type-form"></button>
+      </div>
+    </section>
+
+    <section class="page" id="page-apps" aria-label="Apps" hidden>
+      <header class="page-head">
+        <h2>Apps</h2>
+        <button class="text-button" id="apps-edit" type="button">Edit</button>
+      </header>
+      <div class="keys apps" id="apps"></div>
+    </section>
+
+    <section class="page" id="page-modes" aria-label="Modes" hidden>
+      <div class="chips" id="mode-chips" role="tablist" aria-label="Mode"></div>
+      <div class="mode" id="mode-game" hidden>
+        <div class="meters" data-meters="big"></div>
+        <div class="keys" id="group-game"></div>
+      </div>
+      <div class="mode present" id="mode-present" hidden>
+        <p class="clock" id="present-clock">00:00</p>
+        <div class="present-main" id="present-main"></div>
+        <div class="keys" id="group-present"></div>
+      </div>
+      <div class="mode" id="mode-movie" hidden>
+        <div class="keys wide" id="group-movie"></div>
+      </div>
+      <div class="mode" id="mode-work" hidden>
+        <div class="keys" id="group-work"></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-pc" aria-label="PC" hidden>
+      <h2 id="pc-name">PC</h2>
+      <div class="meters" data-meters="big"></div>
+      <div class="keys" id="group-sys"></div>
+      <p class="fine">Restart and Shut down wait 30 seconds, so you can save your work.</p>
+    </section>
+  </main>
+
+  <nav class="dock" id="dock" aria-label="Pages" hidden></nav>
+
+  <section class="sheet" id="sheet" aria-label="Add an app" hidden>
+    <div class="sheet-card">
+      <header class="page-head">
+        <h2>Add an app</h2>
+        <button class="text-button" id="sheet-close" type="button">Done</button>
+      </header>
+      <input class="sheet-search" id="sheet-search" type="search" placeholder="Search your PC's apps" aria-label="Search your PC's apps" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <div class="sheet-list" id="sheet-list"></div>
+    </div>
+  </section>
+
+  <div class="blocked" id="blocked" role="alert" hidden>
+    <span>An admin window is in front, so Windows is blocking the deck.</span>
+    <button id="blocked-escape" type="button">Minimize windows</button>
+  </div>
+
+  <aside class="tip" id="home-tip" role="status" hidden>
+    <img class="tip-icon" src="/icon.png" alt="" width="44" height="44" loading="lazy">
+    <div class="tip-body">
+      <b>Full screen, like an app</b>
+      <p>Add PC Deck to your Home Screen. It asks for a code once.</p>
+      <div class="tip-steps" id="home-tip-steps"></div>
+    </div>
+    <button class="tip-close" id="home-tip-close" type="button" aria-label="Close tip"></button>
+    <span class="tip-arrow" id="home-tip-arrow" aria-hidden="true"></span>
+  </aside>
+
+  <div class="off-notice" aria-live="polite">
+    <b>PC Deck is off</b>
+    <span>Turn it on in the island's Deck tab on your PC. This screen comes back by itself.</span>
+  </div>
+
+  <div class="island" id="island" role="status" hidden>
+    <span class="island-dot" aria-hidden="true"></span>
+    <span class="island-text" id="island-text"></span>
+  </div>
+
+  <div class="splash" id="splash" data-stage="start">
+    <div class="splash-glow" aria-hidden="true"></div>
+    <div class="logo" id="logo" aria-hidden="true"></div>
+    <div class="word" id="word"><b>Moku</b><span>PC Deck</span></div>
+    <p class="splash-note" id="splash-note" role="status"></p>
+    <div class="code-entry" id="code-entry" hidden>
+      <div class="code-slots" id="code-slots" role="img" aria-label="Code"></div>
+      <div class="code-keys" id="code-keys"></div>
+    </div>
+    <button class="enter-button" id="enter" type="button" hidden>Tap to enter</button>
+  </div>
+
+  <script src="/haptics.js"></script>
+  <script src="/splash.js"></script>
+  <script src="/pad.js"></script>
+  <script src="/pages.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

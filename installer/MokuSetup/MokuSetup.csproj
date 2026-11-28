@@ -1,0 +1,54 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Moku installer. Published self-contained, single-file and compressed (see installer/build.ps1), so it runs on a
+    PC without .NET. The app itself is not part of this project: build.ps1 appends the published app (a zip, the
+    "payload") to the end of MokuSetup.exe, or leaves it next to the exe as Moku.payload. See installer/README.md.
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>MokuSetup</AssemblyName>
+    <RootNamespace>MokuSetup</RootNamespace>
+    <ApplicationIcon>..\..\src\Moku\app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+
+    <!-- build.ps1 overrides these with the app's version from src/Moku/Properties/AssemblyInfo.cs. -->
+    <Version>0.0.0</Version>
+    <InformationalVersion>0.0.0-dev</InformationalVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <Company>Moku</Company>
+    <Product>Моку</Product>
+    <AssemblyTitle>Установщик Моку</AssemblyTitle>
+    <Description>Установщик Моку</Description>
+    <Copyright>Copyright (c) 2026 Moku</Copyright>
+
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <SatelliteResourceLanguages>en;ru</SatelliteResourceLanguages>
+    <UseSystemResourceKeys>true</UseSystemResourceKeys>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- WPF projects leave these out of the implicit usings. -->
+    <Using Include="System.IO" />
+    <Using Include="System.Net.Http" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="..\..\assets\Fonts\Inter-Regular.ttf" Link="Fonts\Inter-Regular.ttf" />
+    <Resource Include="..\..\assets\Fonts\Inter-Medium.ttf" Link="Fonts\Inter-Medium.ttf" />
+    <Resource Include="..\..\assets\Fonts\Inter-SemiBold.ttf" Link="Fonts\Inter-SemiBold.ttf" />
+    <Resource Include="..\..\assets\Fonts\Inter-Bold.ttf" Link="Fonts\Inter-Bold.ttf" />
+    <Resource Include="..\..\src\Moku\app.ico" Link="app.ico" />
+  </ItemGroup>
+</Project>
